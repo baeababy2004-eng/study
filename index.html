@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icon.ico">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高一自學系統</title>
+<script src="content.js?v=20261129g"></script>
+<script src="ceec.js?v=20261129g"></script>
+<script src="extra.js?v=20261129g"></script>
+<script src="exam2.js?v=20261129g"></script>
+<script src="daily_focus.js"></script>
+<script src="core.js?v=20261129g"></script>
+<style>
+:root{
+  --bg:#eef1f4; --sheet:#ffffff; --ink:#1b2430; --muted:#5a6675; --line:#d6dce4;
+  --accent:#1f5fad; --accent-ink:#ffffff; --accent-soft:#e2ebf7;
+  --ok:#1d7a4b; --ok-soft:#e0f2e7; --bad:#c03a29; --bad-soft:#fbe5e1; --warn:#8a6100; --warn-soft:#fff2cf;
+  --sans:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10151c; --sheet:#18202a; --ink:#e5eaf0; --muted:#9aa6b4; --line:#2c3744;
+  --accent:#7eaef0; --accent-ink:#0d1722; --accent-soft:#1c2a3c;
+  --ok:#6bcb96; --ok-soft:#16301f; --bad:#f08a7b; --bad-soft:#3a1f1b; --warn:#e5bf62; --warn-soft:#342a12; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--sans);padding:0 16px 48px}
+.wrap{max-width:820px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;padding:18px 0 12px;border-bottom:2px solid var(--ink);margin-bottom:16px}
+h1{font:900 1.5rem/1.2 var(--sans);margin:0}h1 small{display:block;font:500 .8rem/1.4 var(--sans);color:var(--muted)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:1px solid transparent;background:none;color:var(--muted);font:500 1rem var(--sans);padding:6px 12px;border-radius:999px;cursor:pointer}
+nav button[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:14px;min-width:0}
+h2{font:700 1.25rem/1.4 var(--sans);margin:0 0 8px}h2 span{font-size:.85rem;color:var(--muted);font-weight:500;margin-left:8px}
+h3{font:700 1.05rem/1.5 var(--sans);margin:18px 0 6px}
+p{margin:0 0 10px}.hint{color:var(--muted);font-size:.93rem}.small{font-size:.86rem;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{appearance:none;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:700 1rem var(--sans);padding:10px 18px;border-radius:8px;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--accent)}.btn.danger{background:transparent;border-color:var(--bad);color:var(--bad)}
+.btn.big{font-size:1.1rem;padding:14px 22px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,nav button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted);min-width:0}
+input,select,textarea{font:16px/1.5 var(--sans);color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:70px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.grid .wide{grid-column:1/-1}
+.chip{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}.chip.bad{background:var(--bad-soft);color:var(--bad)}.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.notice{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 12px;border-radius:6px;font-size:.94rem;margin-bottom:12px}
+ul.pts{margin:0;padding-left:1.3em}ul.pts li{margin:4px 0}
+.deep{margin-top:16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;background:var(--accent-soft)}
+.deep summary{font-weight:700;cursor:pointer;color:var(--accent)}.deep p{margin:8px 0}
+.deep .ex{background:var(--sheet);border:1px dashed var(--line);border-radius:6px;padding:8px 12px;margin:8px 0;white-space:pre-line}
+.res{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.res li{border:1px solid var(--line);border-radius:8px;padding:9px 12px}.res a{font-weight:700;color:var(--accent)}
+.res small{display:block;color:var(--muted);font-size:.86rem;line-height:1.5}
+.fix{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:8px;padding:10px 14px;margin:10px 0}
+.fix-q{font-weight:700;margin-bottom:6px}.fix-row{font-size:.95rem}.fix-row.bad{color:var(--bad)}.fix-row.ok{color:var(--ok);font-weight:700}
+.fix-why{background:var(--bg);border-radius:6px;padding:8px 10px;margin:6px 0;font-size:.95rem}
+.fix-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.btn.sm{min-height:34px;padding:6px 12px;font-size:.9rem}
+.kp{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}.kp-h{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--bg);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.steps li.now{border:2px solid var(--accent);background:var(--accent-soft)}.steps li.done{opacity:.6}
+.steps .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--bg)}
+.steps li.done .n{background:var(--ok-soft);color:var(--ok)}.steps li.now .n{background:var(--accent);color:var(--accent-ink)}
+.steps b{display:block}.steps small{display:block;color:var(--muted);font-size:.88rem;line-height:1.5}
+.wm{display:grid;gap:12px}.wm-row{display:grid;grid-template-columns:5.5em 1fr 6.5em;gap:10px;align-items:center}
+.wm-bar{position:relative;height:18px;background:var(--bg);border-radius:9px;overflow:hidden}
+.wm-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px}.wm-bar::after{content:"";position:absolute;left:90%;top:-2px;bottom:-2px;border-left:2px dashed var(--ink);opacity:.55}
+.wm-r i{background:var(--bad)}.wm-y i{background:#e0a020}.wm-g i{background:var(--ok)}
+.wm-sub{grid-column:2/4;font-size:.86rem;color:var(--muted);margin-top:-6px}
+.wm-sub button{border:1px solid var(--line);background:var(--sheet);color:var(--accent);border-radius:999px;padding:1px 10px;margin:2px 4px 0 0;font:inherit;cursor:pointer}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.citem{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--sheet);cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.citem:hover{border-color:var(--accent)}.citem b{display:block}.citem .meta{font-size:.85rem;color:var(--muted)}
+.subj-h{font:700 .85rem var(--sans);color:var(--muted);letter-spacing:.08em;margin:14px 0 6px}
+.progress{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--accent)}
+.qtext{font-size:1.15rem;line-height:1.8;margin-bottom:14px;white-space:pre-wrap}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:11px 13px;font:inherit;cursor:pointer;min-height:48px}
+.opt .k{font-weight:700;color:var(--muted);min-width:1.8em}.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:8px;white-space:pre-wrap}.fb.ok{background:var(--ok-soft)}.fb.bad{background:var(--bad-soft)}.fb b{display:block;margin-bottom:4px}
+.score{font:900 3rem/1 var(--sans);font-variant-numeric:tabular-nums}.score small{font:500 1rem var(--sans);color:var(--muted)}
+.spk{border:1px solid var(--accent);background:var(--sheet);color:var(--accent);border-radius:999px;padding:4px 14px;font:700 .9rem var(--sans);cursor:pointer}
+.edit-q{border:1px dashed var(--line);border-radius:8px;padding:12px;display:grid;gap:8px;margin-bottom:10px}
+.optrow{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}.optrow input[type=radio]{width:22px;height:22px}
+.empty{color:var(--muted);text-align:center;padding:18px 0}
+.msg{font-size:.93rem;margin-top:8px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.rangebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px}
+.rangebox label{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:.95rem}.rangebox input{width:20px;height:20px}
+.all-done{background:var(--ok-soft);color:var(--ok);font-weight:700;padding:12px;border-radius:8px;margin-top:12px}
+/* ---- 2026-11-29 改版：科目 → 單元 → 讀／練／學測，每個單元同一套版面 ---- */
+header{position:sticky;top:0;z-index:5;background:var(--bg)}
+nav button{display:inline-flex;align-items:center;gap:4px;font-size:1.02rem;padding:8px 14px}
+nav button:hover{background:var(--accent-soft);color:var(--accent)}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.95rem;color:var(--muted);margin-bottom:10px}
+.crumb button{border:none;background:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:2px 4px;border-radius:6px}
+.crumb button:hover{background:var(--accent-soft)}
+.search{position:relative;margin:4px 0 14px}.search input{padding-left:38px;font-size:1.05rem;min-height:46px}
+.search::before{content:"🔍";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:1rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);border-top:6px solid var(--sc,var(--accent));border-radius:var(--r);background:var(--sheet);padding:14px;cursor:pointer;font:inherit;color:inherit;min-height:150px}
+.tile:hover{box-shadow:0 4px 14px rgba(0,0,0,.12);transform:translateY(-1px)}
+.tile .ic{font-size:2rem;line-height:1}.tile b{font-size:1.2rem}.tile .meta{font-size:.86rem;color:var(--muted);line-height:1.5}
+.mini{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:auto}.mini i{display:block;height:100%;border-radius:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:6px 0 14px}
+.tabs button{border:none;background:none;font:700 1rem var(--sans);color:var(--muted);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.unit{border:1px solid var(--line);border-left:5px solid var(--sc,var(--accent));border-radius:var(--r);padding:12px 14px;background:var(--sheet);display:grid;gap:8px}
+.unit-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.unit-h button.ttl{border:none;background:none;padding:0;font:700 1.08rem var(--sans);color:var(--ink);cursor:pointer;text-align:left}
+.unit-h button.ttl:hover{color:var(--accent);text-decoration:underline}
+.unit .meta{font-size:.86rem;color:var(--muted)}
+.ulist{display:grid;gap:10px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+.act{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:2px solid var(--line);border-radius:var(--r);background:var(--sheet);padding:14px;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.act:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}.act:disabled{opacity:.45;cursor:not-allowed}
+.act .ic{font-size:1.6rem}.act b{font-size:1.1rem}.act small{color:var(--muted);font-size:.86rem;line-height:1.4}
+.act.main{border-color:var(--accent)}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.plist button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--sheet);padding:9px 12px;font:inherit;color:inherit;cursor:pointer}
+.plist button:hover{border-color:var(--accent)}.plist .ck{width:1.4em;text-align:center;color:var(--ok);font-weight:900}
+details.more{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}details.more summary{cursor:pointer;font-weight:700}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.seg button{border:none;background:var(--sheet);color:var(--muted);font:700 .95rem var(--sans);padding:8px 16px;cursor:pointer}.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (max-width:560px){.steps li{grid-template-columns:32px 1fr}.steps li .btn{grid-column:1/-1}.wm-row{grid-template-columns:4.5em 1fr 5.5em}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>高一自學系統<small>每天照順序做 · 系統自動排今天的練習</small></h1>
+    <nav id="nav"><button data-go="today">⭐ 今天</button><button data-go="list">📚 科目</button><button data-go="wrong">❌ 錯題本</button><button data-go="analysis">📈 我的進度</button><button data-go="settings">⚙️ 設定</button></nav>
+  </header>
+  <main id="main"></main>
+</div>
+<script>
+const C = window.HSCore, CONTENT = window.HS_CONTENT || {courses: []};
+let D = C.load(localStorage), storageOK = true;
+function save(){ try { localStorage.setItem(C.KEY, JSON.stringify(D)); } catch (e) { storageOK = false; } }
+const $ = s => document.querySelector(s), main = $('#main');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const lines = t => String(t || '').split(/\n/).map(x => x.trim()).filter(Boolean);
+const norm = s => String(s ?? '').normalize('NFKC').replace(/[−–—﹣]/g, '-').replace(/\s+/g, '').replace(/[。．.，,、；;！!？?]+$/, '').toLowerCase();
+const fmt = s => { const d = new Date(s); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const lv = p => p >= 90 ? 'ok' : p >= 80 ? 'warn' : 'bad';
+const S = () => C.state(D, CONTENT, window.DAILY_FOCUS);
+
+// ---------- 學習時間：畫面開著、2 分鐘內有操作，每 30 秒記一次 ----------
+let lastAct = Date.now();
+['click', 'keydown', 'scroll', 'touchstart'].forEach(e => addEventListener(e, () => { lastAct = Date.now(); }, {passive: true}));
+setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - lastAct < 120000) { const T = C.today(); D.study[T] = (D.study[T] || 0) + 30; save(); } }, 30000);
+
+// ---------- 語音朗讀 ----------
+const TTS = {ok: 'speechSynthesis' in window, voice: null};
+function pickVoice(){ const vs = speechSynthesis.getVoices().filter(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue/i.test(v.lang)); TTS.voice = vs.find(v => /TW|Hant/i.test(v.lang) && /Natural|Online/i.test(v.name)) || vs.find(v => /TW|Hant/i.test(v.lang)) || vs[0] || null; }
+if (TTS.ok) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+const sayable = t => String(t).replace(/（\s*）|\(\s*\)|（　+）/g, '空格').replace(/[→]/g, '，').replace(/／/g, '或').replace(/\s+/g, ' ');
+function speak(t){ if (!TTS.ok) return; speechSynthesis.cancel(); const parts = sayable(t).split(/(?<=[。！？；])/).filter(x => x.trim());
+  parts.forEach(p => { const u = new SpeechSynthesisUtterance(p); u.lang = TTS.voice ? TTS.voice.lang : 'zh-TW'; if (TTS.voice) u.voice = TTS.voice; u.rate = D.tts.rate || 1; speechSynthesis.speak(u); }); }
+const stopSpeak = () => TTS.ok && speechSynthesis.cancel();
+const spkBtn = t => TTS.ok ? `<button class="spk" data-say="${esc(t)}">🔊 朗讀</button>` : '';
+
+// ---------- 畫面 ----------
+let view = {name: 'today'}, quiz = null, reading = null;
+function go(name, extra = {}){ stopSpeak(); view = {name, ...extra}; render(); window.scrollTo({top: 0}); }
+function render(){
+  const tab = {paper: 'today', course: 'list', subj: 'list', edit: 'list', records: 'analysis', read: reading && !reading.auto ? 'list' : 'today', quiz: quiz && quiz.from === 'wrong' ? 'wrong' : quiz && quiz.from === 'list' ? 'list' : 'today', result: quiz && quiz.from === 'list' ? 'list' : 'today'}[view.name] || view.name;
+  document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', b.dataset.go === tab ? 'page' : 'false'));
+  const seg = ['analysis', 'records'].includes(view.name) ? `<div class="seg">${[['analysis', '弱點分析'], ['records', '成績與學習時間']].map(([k, t]) => `<button data-go="${k}" aria-pressed="${view.name === k}">${t}</button>`).join('')}</div>` : '';
+  main.innerHTML = seg + ({today: vToday, paper: vPaper, list: vList, subj: vSubj, course: vCourse, edit: vEdit, read: vRead, quiz: vQuiz, result: vResult, wrong: vWrong, analysis: vAnalysis, records: vRecords, settings: vSettings}[view.name] || vToday)();
+  if (after[view.name]) after[view.name]();
+}
+const after = {};
+
+// ---------- 今天的練習 ----------
+function todaySteps(s){
+  const list = [];
+  const rn = s.readNext, rc = rn && s.cmap[rn.cid];
+  list.push({k: 'read', t: '讀課', done: !rn || s.readToday >= s.readGoal,
+    d: rn ? `先讀最不熟的：${rc.subj}〈${rc.data.title || rc.topic}〉，今天讀 ${s.readGoal} 頁` : '範圍內的課都讀過了', n: `今天讀了 ${Math.min(s.readToday, s.readGoal)} / ${s.readGoal} 頁`,
+    go: () => startRead()});
+  if (s.focus) list.push({k: 'focus', t: '今日補強', done: !s.focusLeft.length, d: `昨天的弱點先補：${s.focus.label || ''}`, n: s.focusLeft.length ? `還有 ${s.focusLeft.length} 題` : '補完了',
+    go: () => startQuiz(s.focusLeft.slice(0, 20), '今日補強', 'focus')});
+  list.push({k: 'sprint', t: '衝刺題', done: !s.goal || s.doneToday >= s.goal,
+    d: s.goal ? `今天要寫 ${s.goal} 題，每按一次出 20 題。${s.hasExam ? `${C.md(s.finishBy)} 前要把範圍內還沒練穩的 ${s.todo} 題練完，每天會照進度自動重算。` : ''}` : '範圍內的題目都練穩了', n: `已寫 ${s.doneToday} / ${s.goal} 題`,
+    go: () => startQuiz(s.sprintIds(20), '衝刺題', 'sprint')});
+  if (s.wrongIds.length) list.push({k: 'wrong', t: '錯題清零', done: false, d: '把錯過的題目再寫到對', n: `還有 ${s.wrongIds.length} 題`, go: () => startQuiz(C.shuffle(s.wrongIds).slice(0, 20), '錯題清零', 'wrongclear')});
+  if (s.examSubj) list.push({k: 'exam', t: `模擬卷：${s.examSubj}`, done: s.examToday, d: `${Math.min(25, s.pool[s.examSubj].length)} 題・寫完才看答案，目標 90 分`, n: s.examToday ? '今天寫過了' : '今天還沒寫',
+    go: () => startQuiz(s.examIds(s.examSubj), `模擬卷・${s.examSubj}`, 'exam', true)});
+  return list;
+}
+function weakMap(s){
+  if (!s.subs.length) return '';
+  return `<section class="sheet"><h2>我的弱點地圖</h2><p class="hint">長條越長代表越熟，碰到虛線（90）就過關。點課名可以直接去讀。</p><div class="wm">${s.subs.map(sub => {
+    const f = s.fam[sub], m = s.mockOf(sub), cs = s.range.filter(c => c.subj === sub && s.cfam[c.id] != null && s.cfam[c.id] < 90).sort((a, b) => s.cfam[a.id] - s.cfam[b.id]).slice(0, 2);
+    return `<div class="wm-row ${f >= 90 ? 'wm-g' : f >= 80 ? 'wm-y' : 'wm-r'}"><b>${esc(sub)}</b><div class="wm-bar"><i style="width:${Math.max(2, f)}%"></i></div><span>${f}${f >= 90 ? ' ✓' : `（差 ${90 - f}）`}</span>
+      <div class="wm-sub">模擬卷 ${m ? m.pct + ' 分' : '還沒寫'}${cs.length ? '・要補：' + cs.map(c => `<button data-readc="${esc(c.id)}">${esc(c.data.title || c.topic)} ${s.cfam[c.id]}</button>`).join('') : f >= 90 ? '・過關' : ''}</div></div>`;
+  }).join('')}</div></section>`;
+}
+function vToday(){
+  const s = S(), ex = D.exam || {};
+  if (!s.courses.length) return `<section class="sheet"><h2>還沒有課程</h2><p>請家長用 Claude 依課本產生課程（見「工具/新增課程說明.md」），或到「課程」自己建立。</p></section>`;
+  const list = todaySteps(s), next = list.findIndex(x => !x.done);
+  return `<section class="sheet"><h2>今天的練習<span>${C.md(s.T)}${s.hasExam ? `・離${esc(ex.name || '段考')}還有 ${s.Dn} 天・${s.review ? '考前複習' : `${C.md(s.finishBy)} 前練完全部`}` : ''}</span></h2>
+    ${s.hasExam ? '' : '<div class="notice">還沒設定段考日期和範圍。到「設定」填好，系統才會算出每天要寫幾題。</div>'}
+    ${storageOK ? '' : '<p class="msg bad">這個瀏覽器不允許存資料，關掉後紀錄會消失。</p>'}
+    <ol class="steps">${list.map((x, i) => `<li class="${x.done ? 'done' : i === next ? 'now' : ''}"><span class="n">${x.done ? '✓' : i + 1}</span><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small><small>${esc(x.n)}</small></div>${!x.done ? `<button class="btn ${i === next ? '' : 'ghost'}" data-step="${i}">${i === next ? '開始' : '先做'}</button>` : `<button class="btn ghost" data-step="${i}">再做</button>`}</li>`).join('')}</ol>
+    ${next < 0 ? '<p class="all-done">今天的練習全部完成了！可以休息，或再多練一回衝刺題。</p>' : ''}
+    <p class="small">每天照順序做完，假日也一樣。做完一件，下一件會亮起來。</p></section>${paperBox(s)}${weakMap(s)}${kpToday()}`;
+}
+after.today = () => { const s = S(), list = todaySteps(s); main.querySelectorAll('[data-step]').forEach(b => b.onclick = () => list[+b.dataset.step].go()); };
+
+// ---------- 讀課 ----------
+function startRead(cid, i){
+  const s = S();
+  if (!cid) { if (!s.readNext) return go('today'); cid = s.readNext.cid; i = s.readNext.i; }
+  reading = {cid, i: i || 0, auto: !arguments.length};
+  go('read');
+}
+// 詳細講解與推薦影片・題庫（extra.js）：詳解用小標題對應，所以孩子改過課程也不會對錯頁
+const EXTRA = window.HS_EXTRA || {courses: {}, banks: {}};
+function deepOf(c, p){ const x = (EXTRA.courses || {})[c.id]; return x && x.detail ? x.detail[p.h] : null; }
+function deepHTML(arr){
+  return `<details class="deep" open><summary>詳細講解</summary>${arr.map(t => /^例[：:]|^練習[：:]/.test(t) ? `<div class="ex">${esc(t)}</div>` : `<p>${esc(t)}</p>`).join('')}</details>`;
+}
+function resHTML(c){
+  const x = (EXTRA.courses || {})[c.id] || {}, vids = x.videos || [], banks = [...(x.banks || []), ...((EXTRA.banks || {})[c.subj] || [])];
+  const qs = C.questions(c), nx = qs.filter(q => /^x\d+$/.test(q.id)).length, cu = (S().unitCeec || {})[c.id] || [];
+  const own = qs.length ? `<h3>本課題庫（${qs.length} 題${cu.length ? `＋學測真題 ${cu.length} 題` : ''}，不用連網路）</h3><p class="hint">${c.kind === 'ceec' ? '都是大考中心公布的學測原題，' : `包含基本題和 ${nx} 題【學測挑戰／題庫】題，`}寫完會算進熟悉度，錯的題目明天會再出。</p><div class="row"><button class="btn" data-quizc="${esc(c.id)}">寫這課的題目（${qs.length} 題）</button>${cu.length ? `<button class="btn ghost" data-ceecu="${esc(c.id)}">🎯 學測真題（${cu.length} 題）</button>` : ''}</div>` : '';
+  if (!vids.length && !banks.length) return own;
+  const a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  return `${own}${vids.length ? `<h3>推薦影片（要連網路）</h3><ul class="res">${vids.map(v => `<li>${a('https://www.youtube.com/watch?v=' + v.id, v.t)}<small>${esc([v.ch, v.len].filter(Boolean).join('・'))}${v.why ? '｜' + esc(v.why) : ''}</small></li>`).join('')}</ul>` : ''}
+    ${banks.length ? `<h3>更多練習資源（選用，要連網路）</h3><ul class="res">${banks.map(b => `<li>${a(b.url, b.t)}${b.note ? `<small>${esc(b.note)}</small>` : ''}</li>`).join('')}</ul>` : ''}`;
+}
+function pageHTML(c, p){
+  const d = c.data, li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
+  if (p.kind === 'step') { const dp = deepOf(c, p); return `<ul class="pts">${li(p.s.points)}</ul>${dp ? deepHTML(dp) : ''}`; }
+  return `${(d.terms || []).length ? `<h3>重要名詞</h3><div class="tbl"><table><tbody>${d.terms.map(t => `<tr><th>${esc(t[0])}</th><td>${esc(t[1])}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    ${(d.mistakes || []).length ? `<h3>易錯提醒</h3><ul class="pts">${li(d.mistakes)}</ul>` : ''}${(d.memory || []).length ? `<h3>記憶法</h3><ul class="pts">${li(d.memory)}</ul>` : ''}${resHTML(c)}`;
+}
+function pageText(c, p){ const d = c.data; return p.kind === 'step' ? [p.h, ...p.s.points, ...(deepOf(c, p) || [])].join('。') : [...(d.terms || []).map(t => t[0] + '，' + t[1]), ...(d.mistakes || []), ...(d.memory || [])].join('。'); }
+function markRead(cid, i){ const T = C.today(); D.read[T] = D.read[T] || {}; const a = D.read[T][cid] = D.read[T][cid] || []; if (!a.includes(i)) a.push(i); save(); }
+function vRead(){
+  const c = S().cmap[reading.cid]; if (!c) return vToday();
+  const P = C.pages(c), p = P[reading.i]; if (!p) return vToday();
+  markRead(c.id, reading.i);
+  const s = S(), last = reading.i >= P.length - 1;
+  return `<section class="sheet">${reading.auto ? '' : crumb([['科目', 'data-go="list"'], [c.subj, `data-subj="${esc(c.subj)}"`], [c.data.title || c.topic, `data-open="${esc(c.id)}"`]])}<div class="progress"><span>讀課・${esc(c.subj)}・${esc(c.data.title || c.topic)}</span><span>第 ${reading.i + 1} / ${P.length} 頁・今天讀了 ${s.readToday} / ${s.readGoal} 頁</span></div>
+    <div class="bar"><i style="width:${(reading.i + 1) / P.length * 100}%"></i></div>
+    ${reading.i === 0 && c.data.notice ? `<div class="notice">${esc(c.data.notice)}</div>` : ''}
+    <div class="row" style="justify-content:space-between"><h2>${esc(p.h)}</h2>${spkBtn(pageText(c, p))}</div>${pageHTML(c, p)}
+    <div class="row" style="margin-top:18px;justify-content:space-between">${reading.i ? '<button class="btn ghost" data-act="prev">上一頁</button>' : '<span></span>'}
+    ${last ? `<span class="row"><button class="btn ghost" data-quizc="${esc(c.id)}">寫這課的題目</button>${(s.unitCeec[c.id] || []).length ? `<button class="btn ghost" data-ceecu="${esc(c.id)}">🎯 學測真題 ${s.unitCeec[c.id].length} 題</button>` : ''}<button class="btn" data-act="read-next">${reading.auto && s.readToday < s.readGoal ? '換下一課' : '回今天的練習'}</button></span>` : `<button class="btn big" data-act="next-page">下一頁 ▶</button>`}</div></section>`;
+}
+
+// ---------- 測驗 ----------
+function startQuiz(gids, title, kind, isExam){
+  const s = S(), items = gids.filter(id => s.Q[id]).map(id => ({id, pick: null, ok: null}));
+  if (!items.length) return go('today');
+  // 一般選擇題：正確答案放第一個、打亂順序；學測題（有 ans）：照原順序，可能 5 個選項、可能多選
+  items.forEach(it => { const q = s.Q[it.id]; if (q.kind === 'choice') it.order = q.ans ? q.options.map((_, k) => k) : C.shuffle([0, 1, 2, 3]); if (q.multi) it.sel = []; });
+  const back = ['course', 'subj', 'read'].includes(view.name) ? {...view} : null;
+  quiz = {title, kind, exam: !!isExam, items: isExam ? items : C.shuffle(items), i: 0, t0: Date.now(), from: kind === 'wrongbook' ? 'wrong' : back && !(view.name === 'read' && reading && reading.auto) ? 'list' : 'today', back: back && back.name === 'read' ? {name: 'course', id: reading.cid} : back, subj: isExam ? s.Q[items[0].id].subj : null};
+  go('quiz');
+}
+function vQuiz(){
+  const s = S(), it = quiz.items[quiz.i], q = s.Q[it.id], n = quiz.items.length, L = q.ans ? C.LAB(q) : 'ABCD';
+  const done = it.ok !== null, show = done && !quiz.exam;
+  const isRight = k => q.ans ? q.ans.includes(k) : k === 0, picked = j => q.multi ? (it.sel || []).includes(j) : j === it.pick;
+  let body;
+  if (q.kind === 'choice') body = `${q.multi ? `<p class="small">多選題：選出所有正確的選項，再按「確定」。</p>` : ''}<div class="opts">${it.order.map((k, j) => `<button class="opt ${show ? (isRight(k) ? 'right' : picked(j) ? 'wrong' : '') : picked(j) ? 'right' : ''}" data-pick="${j}" ${done ? 'disabled' : ''}><span class="k">(${L[j]})</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>${q.multi && !done ? '<div class="row" style="margin-top:8px"><button class="btn" id="q-multi">確定</button></div>' : ''}`;
+  else body = `<div class="row"><input id="q-in" value="${esc(it.pick || '')}" ${done ? 'disabled' : ''} placeholder="在這裡輸入答案" autocomplete="off" style="max-width:340px"><button class="btn" id="q-ok" ${done ? 'hidden' : ''}>確定</button></div>`;
+  const kq = show && !it.ok ? kpOfId(it.id) : null;
+  const fb = show ? `<div class="fb ${it.ok ? 'ok' : 'bad'}"><b>${it.ok ? '答對了' : '答錯了'}${q.kind === 'fill' ? `　參考答案：${esc(q.answers.join('、'))}` : q.ans && !it.ok ? `　正確答案：${esc(q.ans.map(k => L[k]).join('、'))}` : ''}</b>${it.ok ? '' : '<b>為什麼：</b>'}${esc(q.explain || '')}${kq ? `<div class="small" style="margin-top:6px">這題的卡點：${esc(kq.h)}（寫完後在訂正頁可以直接回去讀這一段）</div>` : ''}</div>${!it.ok && q.kind === 'fill' ? '<div class="row" style="margin-top:8px"><button class="btn ghost" id="q-mine">我的寫法也對，算我對</button></div>' : ''}` : done ? '<p class="small" style="margin-top:10px">模擬卷寫完才公布答案。</p>' : '';
+  const c = s.cmap[q.cid];
+  return `<section class="sheet"><div class="progress"><span>${esc(quiz.title)}</span><span>第 ${quiz.i + 1} / ${n} 題</span></div>
+    <div class="bar"><i style="width:${(quiz.i + (done ? 1 : 0)) / n * 100}%"></i></div>
+    <div class="row" style="justify-content:space-between"><span class="small">${q.kind === 'choice' ? '選擇題' : '填充題'}・${esc(c.subj)}〈${esc(c.data.title || c.topic)}〉${q.unit && s.cmap[q.unit] ? `・單元：${esc(s.cmap[q.unit].data.title || s.cmap[q.unit].topic)}` : ''}</span>${spkBtn(q.q + (q.kind === 'choice' ? '。' + it.order.map((k, j) => L[j] + '，' + q.options[k]).join('。') : ''))}</div>
+    <div class="qtext">${esc(q.q)}</div>${body}${fb}
+    <div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn ghost" data-act="quit">結束不寫了</button>${done ? `<button class="btn" id="q-next">${quiz.i + 1 < n ? '下一題' : quiz.exam ? '交卷' : '看成績'}</button>` : ''}</div></section>`;
+}
+after.quiz = () => {
+  const s = S(), it = quiz.items[quiz.i], q = s.Q[it.id];
+  if (D.tts.auto && it.ok === null) speak(q.q);
+  const submitted = () => { if (quiz.exam) { quiz.i + 1 < quiz.items.length ? (quiz.i++, render()) : finishQuiz(); return; } render(); };
+  main.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
+    const j = +b.dataset.pick;
+    if (q.multi) { it.sel = it.sel.includes(j) ? it.sel.filter(x => x !== j) : [...it.sel, j]; b.classList.toggle('right'); return; }
+    it.pick = j; it.ok = q.ans ? it.order[j] === q.ans[0] : it.order[j] === 0; submitted();
+  });
+  if ($('#q-multi')) $('#q-multi').onclick = () => { if (!it.sel.length) return; const a = it.sel.map(j => it.order[j]).sort(), b = q.ans.slice().sort(); it.pick = it.sel.slice(); it.ok = a.length === b.length && a.every((x, i) => x === b[i]); submitted(); };
+  const inp = $('#q-in');
+  if (inp && !inp.disabled) { inp.focus(); const sub = () => { const v = inp.value.trim(); if (!v) return; it.pick = v; it.ok = q.answers.some(a => norm(a) === norm(v)); if (quiz.exam) { quiz.i + 1 < quiz.items.length ? (quiz.i++, render()) : finishQuiz(); return; } render(); };
+    $('#q-ok').onclick = sub; inp.onkeydown = e => { if (e.key === 'Enter') sub(); }; }
+  if ($('#q-mine')) $('#q-mine').onclick = () => { it.ok = true; it.override = true; render(); };
+  if ($('#q-next')) $('#q-next').onclick = () => { if (quiz.i + 1 < quiz.items.length) { quiz.i++; render(); window.scrollTo({top: 0}); } else finishQuiz(); };
+};
+function finishQuiz(){
+  const done = quiz.items.filter(x => x.ok !== null), ok = done.filter(x => x.ok).length;
+  if (done.length) {
+    const s = S(), subs = [...new Set(done.map(x => s.Q[x.id].subj))];
+    // 答錯的題目多記「選了什麼」（選擇題記原選項編號 o，填充題記文字 a），弱點分析用；舊紀錄沒有這欄也照常運作
+    const rec = x => { const q = s.Q[x.id]; if (x.ok) return {id: x.id, ok: true}; if (q.kind !== 'choice') return {id: x.id, ok: false, a: String(x.pick).slice(0, 60)};
+      return q.ans ? {id: x.id, ok: false, p: (Array.isArray(x.pick) ? x.pick : [x.pick]).map(j => x.order[j])} : {id: x.id, ok: false, o: x.order[x.pick]}; };
+    D.log.push({at: new Date().toISOString(), title: quiz.title, kind: quiz.exam ? 'exam' : quiz.kind, subj: subs.length === 1 ? subs[0] : '綜合', total: done.length, ok, pct: Math.round(ok / done.length * 100), sec: Math.round((Date.now() - quiz.t0) / 1000), answers: done.map(rec)});
+    if (D.log.length > 3000) D.log = D.log.slice(-3000);
+    save();
+  }
+  go('result');
+}
+function vResult(){
+  if (!quiz) return vToday();
+  const s = S(), done = quiz.items.filter(x => x.ok !== null), ok = done.filter(x => x.ok).length, pct = done.length ? Math.round(ok / done.length * 100) : 0, wrong = done.filter(x => !x.ok);
+  return `<section class="sheet"><div class="progress"><span>${esc(quiz.title)}</span><span>${Math.max(1, Math.round((Date.now() - quiz.t0) / 60000))} 分鐘</span></div>
+    <div class="row" style="justify-content:space-between"><div class="score">${pct}<small> 分　答對 ${ok} / ${done.length} 題</small></div><span class="chip ${lv(pct)}">${pct >= 90 ? '很熟了' : pct >= 80 ? '再練一次' : '先回去讀重點'}</span></div>
+    ${wrong.length ? `<h3>訂正：${wrong.length} 題錯題（會自動排進錯題清零，明天再練）</h3><p class="hint">每題都看「為什麼」；同一個卡點錯很多題，就先回去讀那一段的詳細講解。</p>
+      ${wrong.map(it => { const q = s.Q[it.id]; const mine = q.kind !== 'choice' ? it.pick : q.ans ? C.wrongText(q, {p: (Array.isArray(it.pick) ? it.pick : [it.pick]).map(j => it.order[j])}) : q.options[it.order[it.pick]]; return fixCard(s, it.id, mine); }).join('')}${resultKp(s, wrong)}` : '<p>全部答對！</p>'}
+    <div class="row" style="margin-top:14px">${quiz.back ? '<button class="btn" data-act="back">回剛剛的單元</button><button class="btn ghost" data-go="today">回今天的練習</button>' : '<button class="btn" data-go="today">回今天的練習</button>'}<button class="btn ghost" data-go="analysis">看我的弱點分析</button></div></section>`;
+}
+
+// ---------- 段考模擬考卷：整張卷子一次寫完、交卷才公布答案；錯的題目逐題解釋為什麼 ----------
+const PAPERS = window.HS_PAPERS || {name: '段考', papers: {}};
+let paper = null;
+// 某一科的考卷題目：exam2.js 有固定的就用固定的（只留還在的題目），沒有就從段考範圍各課平均抽 25 題
+function paperIds(s, subj){
+  const fixed = ((PAPERS.papers || {})[subj] || []).filter(id => s.Q[id]);
+  if (fixed.length) return fixed;
+  const by = s.range.filter(c => c.subj === subj && c.kind !== 'ceec').map(c => C.questions(c).filter(q => !/^(【[^】]*】)?承上/.test(q.q)).map(q => q.gid)), out = [];
+  while (out.length < 25 && by.some(x => x.length)) for (const x of by) if (x.length && out.length < 25) out.push(x.shift());
+  return out.sort((a, b) => (s.Q[a].kind === 'fill') - (s.Q[b].kind === 'fill'));
+}
+const paperSubs = s => [...new Set(s.range.filter(c => c.kind !== 'ceec').map(c => c.subj))].sort(subOrder);
+const paperLast = subj => { for (let i = D.log.length - 1; i >= 0; i--) if (D.log[i].kind === 'paper' && D.log[i].subj === subj) return D.log[i]; return null; };
+function paperBox(s){
+  const subs = paperSubs(s); if (!subs.length) return '';
+  return `<section class="sheet"><h2>📝 ${esc(PAPERS.name || '段考')}模擬考卷<span>每科一張・寫完按「交卷」才公布答案</span></h2><p class="hint">像真的考試一樣，整張寫完再交卷。錯的題目會一題一題告訴你：你選了什麼、正確答案、為什麼、要回去讀哪一段。</p>
+    <div class="acts">${subs.map(sub => { const n = paperIds(s, sub).length, l = paperLast(sub), [ic] = sm(sub);
+      return `<button class="act" data-paper="${esc(sub)}"><span class="ic">${ic}</span><b>${esc(sub)}</b><small>${n} 題${l ? `・上次 ${l.pct} 分（${fmt(l.at)}）` : '・還沒寫'}</small></button>`; }).join('')}</div></section>`;
+}
+function startPaper(subj){
+  const s = S(), ids = paperIds(s, subj); if (!ids.length) return;
+  paper = {subj, t0: Date.now(), done: false, items: ids.map(id => { const q = s.Q[id]; return {id, order: q.kind === 'choice' ? (q.ans ? q.options.map((_, k) => k) : C.shuffle([0, 1, 2, 3])) : null, pick: q.multi ? [] : null, ok: null}; })};
+  go('paper');
+}
+function vPaper(){
+  if (!paper) return vToday();
+  const s = S(), P = paper, ch = P.items.filter(it => s.Q[it.id].kind === 'choice'), fi = P.items.filter(it => s.Q[it.id].kind === 'fill');
+  const num = it => P.items.indexOf(it) + 1, nOk = P.items.filter(x => x.ok).length, pct = Math.round(nOk / P.items.length * 100);
+  const qBlock = it => {
+    const q = s.Q[it.id], L = q.ans ? C.LAB(q) : 'ABCD', c = s.cmap[q.cid], tag = `<span class="small">${esc(c.data.title || c.topic)}</span>`;
+    if (!P.done) {
+      if (q.kind === 'fill') return `<div class="fix" style="border-left-color:var(--line)"><div class="fix-q">${num(it)}. ${esc(q.q.replace(/^【[^】]*】/, ''))}</div><input data-pfill="${num(it) - 1}" value="${esc(it.pick || '')}" placeholder="寫答案" autocomplete="off" style="max-width:340px"> ${tag}</div>`;
+      return `<div class="fix" style="border-left-color:var(--line)"><div class="fix-q">${num(it)}. ${esc(q.q.replace(/^【[^】]*】/, ''))}${q.multi ? '（多選）' : ''}</div><div class="opts">${it.order.map((k, j) => `<button class="opt ${(q.multi ? it.pick.includes(j) : it.pick === j) ? 'right' : ''}" data-ppick="${num(it) - 1}|${j}"><span class="k">(${L[j]})</span><span>${esc(q.options[k])}</span></button>`).join('')}</div><div style="margin-top:4px">${tag}</div></div>`;
+    }
+    if (it.ok) return `<details class="more"><summary>✓ ${num(it)}. ${esc(q.q.replace(/^【[^】]*】/, '').slice(0, 40))}${q.q.length > 40 ? '…' : ''}</summary><div class="fix-why" style="margin-top:6px"><b>答案：</b>${esc(ansOf(q))}<br><b>為什麼：</b>${esc(q.explain || '')}</div></details>`;
+    const mine = q.kind === 'fill' ? (it.pick || '（沒有寫）') : q.ans ? C.wrongText(q, {p: (q.multi ? it.pick : it.pick == null ? [] : [it.pick]).map(j => it.order[j])}) : it.pick == null ? '（沒有選）' : q.options[it.order[it.pick]];
+    return `<div><b style="color:var(--bad)">✗ 第 ${num(it)} 題</b>${fixCard(s, it.id, mine)}${q.kind === 'fill' && it.pick ? `<button class="btn ghost sm" data-pmine="${num(it) - 1}">我的寫法也對，算我對</button>` : ''}</div>`;
+  };
+  const wrong = P.items.filter(x => P.done && !x.ok);
+  const head = P.done ? `<div class="row" style="justify-content:space-between"><div class="score">${pct}<small> 分　答對 ${nOk} / ${P.items.length} 題・${Math.max(1, Math.round((P.t1 - P.t0) / 60000))} 分鐘</small></div><span class="chip ${lv(pct)}">${pct >= 90 ? '準備好了' : pct >= 80 ? '再加強錯的地方' : '先回去讀卡點'}</span></div>
+      ${wrong.length ? `<div class="notice">錯 ${wrong.length} 題，下面每一題都有「為什麼」。錯的題目已經排進錯題本，明天會再出。</div>${resultKp(s, wrong)}` : '<p class="all-done">全部答對！</p>'}` :
+    `<p class="hint">共 ${P.items.length} 題（選擇 ${ch.length}、填充 ${fi.length}）。可以先跳過不會的，最後再回來寫。寫完按最下面的「交卷」。</p>`;
+  const body = P.done ? `${wrong.length ? `<h3>錯的題目：解答與為什麼</h3>${wrong.map(qBlock).join('')}` : ''}<h3>答對的題目（點開看解析）</h3>${P.items.filter(x => x.ok).map(qBlock).join('') || '<p class="empty">沒有</p>'}`
+    : `${ch.length ? `<h3>一、選擇題（${ch.length} 題）</h3>${ch.map(qBlock).join('')}` : ''}${fi.length ? `<h3>二、填充題（${fi.length} 題）</h3>${fi.map(qBlock).join('')}` : ''}`;
+  return `<section class="sheet"><h2>📝 ${esc(PAPERS.name || '段考')}模擬考卷・${esc(P.subj)}</h2>${head}${body}
+    <div class="row" style="margin-top:16px">${P.done ? `<button class="btn" data-act="paper-again">再寫一次這張</button><button class="btn ghost" data-go="today">回今天的練習</button>` : `<button class="btn big" data-act="paper-submit">交卷</button><button class="btn ghost" data-act="paper-quit">先不寫了</button>`}</div><p class="msg bad" id="p-msg"></p></section>`;
+}
+after.paper = () => {
+  if (!paper || paper.done) return;
+  main.querySelectorAll('[data-pfill]').forEach(inp => inp.oninput = () => { paper.items[+inp.dataset.pfill].pick = inp.value; });
+};
+function submitPaper(){
+  const s = S(), P = paper, blank = P.items.filter(it => s.Q[it.id].kind === 'fill' ? !String(it.pick || '').trim() : Array.isArray(it.pick) ? !it.pick.length : it.pick == null).length;
+  if (blank && !confirm(`還有 ${blank} 題沒寫，確定要交卷嗎？`)) return;
+  P.items.forEach(it => { const q = s.Q[it.id];
+    if (q.kind === 'fill') it.ok = q.answers.some(a => norm(a) === norm(it.pick));
+    else if (q.multi) { const a = it.pick.map(j => it.order[j]).sort(), b = q.ans.slice().sort(); it.ok = a.length === b.length && a.every((x, i) => x === b[i]); }
+    else it.ok = it.pick != null && (q.ans ? it.order[it.pick] === q.ans[0] : it.order[it.pick] === 0); });
+  P.done = true; P.t1 = Date.now();
+  const rec = it => { const q = s.Q[it.id]; if (it.ok) return {id: it.id, ok: true}; if (q.kind !== 'choice') return {id: it.id, ok: false, a: String(it.pick || '').slice(0, 60)};
+    return q.ans ? {id: it.id, ok: false, p: (q.multi ? it.pick : it.pick == null ? [] : [it.pick]).map(j => it.order[j])} : it.pick == null ? {id: it.id, ok: false} : {id: it.id, ok: false, o: it.order[it.pick]}; };
+  const ok = P.items.filter(x => x.ok).length;
+  D.log.push({at: new Date().toISOString(), title: `${PAPERS.name || '段考'}模擬考卷・${P.subj}`, kind: 'paper', subj: P.subj, total: P.items.length, ok, pct: Math.round(ok / P.items.length * 100), sec: Math.round((P.t1 - P.t0) / 1000), answers: P.items.map(rec)});
+  P.logAt = D.log[D.log.length - 1].at; save(); render(); window.scrollTo({top: 0});
+}
+
+// ---------- 訂正卡與弱點分析 ----------
+const kpOfId = id => { const s = S(), q = s.Q[id]; return q ? C.kpFor(s.cmap, q, EXTRA) : null; };
+const ansOf = q => C.answerText(q);
+function kpBtn(cid, k, label){ return k ? `<button class="btn ghost sm" data-readp="${esc(cid)}|${k.i}">${esc(label || '回去讀：' + k.h)}</button>` : ''; }
+// 一張訂正卡：我的答案、正確答案、為什麼、卡點
+function fixCard(s, id, mine, extra){
+  const q = s.Q[id], c = s.cmap[q.cid], k = kpOfId(id);
+  return `<div class="fix"><div class="fix-q">${esc(q.q.replace(/^【[^】]*】/, ''))}</div>
+    ${mine != null && mine !== '' ? `<div class="fix-row bad">✗ 你的答案：${esc(mine)}</div>` : ''}<div class="fix-row ok">✓ 正確答案：${esc(ansOf(q))}</div>
+    <div class="fix-why"><b>為什麼：</b>${esc(q.explain || '（這題沒有解析，請對照課本）')}</div>
+    <div class="fix-foot"><span class="small">${esc(c.subj)}〈${esc(c.data.title || c.topic)}〉${q.unit && s.cmap[q.unit] ? `・對應單元：${esc(s.cmap[q.unit].data.title || s.cmap[q.unit].topic)}` : ''}${k ? `・卡點：${esc(k.h)}` : ''}${extra ? '・' + esc(extra) : ''}</span>${kpBtn(k ? k.cid : c.id, k)}</div></div>`;
+}
+// 這次的錯題集中在哪些卡點
+function resultKp(s, wrong){
+  const m = {}; wrong.forEach(it => { const k = kpOfId(it.id); if (!k) return; const key = k.cid + '|' + k.i; (m[key] = m[key] || {cid: k.cid, k, n: 0}).n++; });
+  const top = Object.values(m).sort((a, b) => b.n - a.n).filter(x => x.n >= 2);
+  return top.length ? `<div class="notice"><b>這次錯題集中的卡點：</b>${top.map(x => `${esc(s.cmap[x.cid].data.title || s.cmap[x.cid].topic)}「${esc(x.k.h)}」錯 ${x.n} 題`).join('；')}。建議先讀這一段的詳細講解，再到「弱點分析」練這個卡點。</div>` : '';
+}
+function vAnalysis(){
+  const A = C.analyze(D, CONTENT, EXTRA), s = A.S, subs = s.subs.filter(x => A.subj[x]);
+  if (!Object.keys(A.per).length) return `<section class="sheet"><h2>弱點分析</h2><p class="empty">還沒有作答紀錄。先寫幾回衝刺題，這裡就會分析你的弱點和卡點。</p></section>`;
+  const rate = o => o.tries ? Math.round((o.tries - o.wrongs) / o.tries * 100) : 0;
+  const kpTop = A.kps.slice(0, 8), worst = subs.slice().sort((a, b) => rate(A.subj[a]) - rate(A.subj[b]))[0];
+  const tips = [];
+  if (worst) tips.push(`答對率最低的科目是<b>${esc(worst)}</b>（${rate(A.subj[worst])}%），衝刺題會自動多出這科的題目。`);
+  if (kpTop[0]) tips.push(`最大的卡點是 ${esc(kpTop[0].subj)}〈${esc(kpTop[0].title)}〉「<b>${esc(kpTop[0].h)}</b>」：還有 ${kpTop[0].w} 題錯、${kpTop[0].s} 題不穩。先讀這段的詳細講解，再按「練這個卡點」。`);
+  if (A.mis.length) tips.push(`有 ${A.mis.length} 題你<b>重複選了同一個錯誤答案</b>，這通常是觀念誤解，不是粗心，請把下面的「為什麼」讀懂。`);
+  if (A.stubborn.length) tips.push(`有 ${A.stubborn.length} 題錯 2 次以上（頑固錯題），寫之前先回去讀卡點那一段，不要只背答案。`);
+  return `<section class="sheet"><h2>弱點分析<span>依段考範圍內的作答紀錄</span></h2>
+    <h3>給你的建議</h3><ul class="pts">${tips.map(t => `<li>${t}</li>`).join('') || '<li>目前沒有明顯的弱點，繼續保持！</li>'}</ul>
+    <h3>各科答對率</h3><div class="tbl"><table><thead><tr><th>科目</th><th class="num">寫過的題目</th><th class="num">答對率</th><th class="num">目前錯題</th><th>最大卡點</th></tr></thead><tbody>${subs.map(sub => { const o = A.subj[sub], k = A.kps.find(x => x.subj === sub); return `<tr><th>${esc(sub)}</th><td class="num">${o.qs}</td><td class="num"><span class="chip ${lv(rate(o))}">${rate(o)}%</span></td><td class="num">${s.cnt[sub].w}</td><td>${k ? `${esc(k.title)}「${esc(k.h)}」` : '—'}</td></tr>`; }).join('')}</tbody></table></div></section>
+    <section class="sheet"><h2>卡點排行<span>錯題和不穩題最多的重點段落</span></h2>${kpTop.length ? kpTop.map((o, n) => `<div class="kp"><div class="kp-h"><b>${n + 1}. ${esc(o.subj)}〈${esc(o.title)}〉「${esc(o.h)}」</b><span class="chip ${o.w ? 'bad' : 'warn'}">錯 ${o.w}・不穩 ${o.s}</span></div>
+      <div class="small">這一段共 ${o.ids.length} 題，寫過 ${o.done} 題；累計答錯 ${o.wrongs} 次${o.acc != null ? `，答對率 ${o.acc}%` : ''}。</div>
+      <div class="row" style="margin-top:6px">${kpBtn(o.cid, {i: o.i, h: o.h}, '先讀這段的詳細講解')}<button class="btn sm" data-kpq="${esc(o.key)}">練這個卡點（${Math.min(15, o.ids.length)} 題）</button></div></div>`).join('') : '<p class="empty">目前沒有卡點，錯題都訂正完了。</p>'}</section>
+    ${A.mis.length ? `<section class="sheet"><h2>重複選錯的答案<span>觀念誤解</span></h2><p class="hint">同一題選了同一個錯誤答案 2 次以上，代表心裡的想法跟正確觀念不一樣。讀懂「為什麼」，再去讀卡點。</p>${A.mis.slice(0, 10).map(x => fixCard(s, x.id, x.a, `選了 ${x.n} 次`)).join('')}</section>` : ''}
+    ${A.stubborn.length ? `<section class="sheet"><h2>頑固錯題<span>錯 2 次以上還沒練穩</span></h2><div class="row"><button class="btn" data-act="stubborn">重練這些題（最多 20 題）</button></div>${A.stubborn.slice(0, 10).map(id => fixCard(s, id, A.per[id].last, `錯 ${A.per[id].w} 次`)).join('')}</section>` : ''}`;
+}
+// 今天頁：最該先突破的卡點
+function kpToday(){
+  const A = C.analyze(D, CONTENT, EXTRA), top = A.kps.slice(0, 3);
+  return top.length ? `<section class="sheet"><h2>先突破的卡點<span>錯題最集中的地方</span></h2>${top.map(o => `<div class="kp"><div class="kp-h"><b>${esc(o.subj)}〈${esc(o.title)}〉「${esc(o.h)}」</b><span class="chip ${o.w ? 'bad' : 'warn'}">錯 ${o.w}・不穩 ${o.s}</span></div><div class="row" style="margin-top:6px">${kpBtn(o.cid, {i: o.i, h: o.h}, '讀詳細講解')}<button class="btn sm" data-kpq="${esc(o.key)}">練這個卡點</button></div></div>`).join('')}<div class="row"><button class="btn ghost" data-go="analysis">看完整弱點分析</button></div></section>` : '';
+}
+
+// ---------- 課程 ----------
+// 科目的圖示和顏色
+const SM = {'國文': ['📜', '#b5523b'], '英文': ['🔤', '#7a4fb5'], '數學': ['📐', '#1f5fad'], '物理': ['🧲', '#5b6b7d'], '化學': ['⚗️', '#0e8a7e'], '生物': ['🧬', '#2f8a3a'], '地球科學': ['🌏', '#3b6e8f'], '歷史': ['🏛️', '#9a6a1f'], '地理': ['🗺️', '#1c7fa6'], '公民與社會': ['⚖️', '#8a3d7a']};
+const sm = sub => SM[sub] || ['📘', '#1f5fad'];
+const subOrder = (a, b) => (C.SUBJ.indexOf(a) + 99 * (C.SUBJ.indexOf(a) < 0)) - (C.SUBJ.indexOf(b) + 99 * (C.SUBJ.indexOf(b) < 0));
+// 單元排序：照課本順序（1-1、單元3、第四課…）
+const CN = {一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10};
+const cnNum = t => t.length === 1 ? CN[t] || 0 : t[0] === '十' ? 10 + (CN[t[1]] || 0) : (CN[t[0]] || 0) * 10 + (CN[t[2]] || 0);
+function ordKey(c){ const t = c.topic || '', m = t.match(/(\d+)(?:-(\d+))?/); if (m) return +m[1] * 100 + +(m[2] || 0); const k = t.match(/第([一二三四五六七八九十]+)[課章]/); return k ? cnNum(k[1]) * 100 : 9999; }
+const unitsOf = (s, sub) => s.courses.filter(c => c.subj === sub && c.kind !== 'ceec').sort((a, b) => ordKey(a) - ordKey(b));
+const ceecOf = (s, sub) => s.courses.filter(c => c.subj === sub && c.kind === 'ceec');
+const ceecN = (s, sub) => ceecOf(s, sub).reduce((n, c) => n + C.questions(c).length, 0);
+// 一組題目寫過幾題、熟悉度
+const prog = (s, ids) => ({n: ids.length, done: ids.filter(id => s.st(id) !== 'n').length, f: ids.some(id => s.st(id) !== 'n') ? s.famOf(ids) : null});
+const famChip = f => f == null ? '<span class="chip">還沒寫</span>' : `<span class="chip ${lv(f)}">熟悉度 ${f}</span>`;
+function seenOf(cid){ const s = new Set(); Object.values(D.read || {}).forEach(r => (r[cid] || []).forEach(i => s.add(i))); return s; }
+const crumb = parts => `<div class="crumb">${parts.map(([t, attr]) => attr ? `<button ${attr}>${esc(t)}</button>` : `<span>${esc(t)}</span>`).join('<span>›</span>')}</div>`;
+
+function vList(){
+  const s = S(), subs = [...new Set(s.courses.map(c => c.subj))].sort(subOrder);
+  return `<section class="sheet"><h2>科目<span>點一科，看全部單元、學測題和練習網站</span></h2>
+    <div class="search"><input id="find" type="search" placeholder="找單元：輸入關鍵字，例如「對數」「細胞」「師說」" value="${esc(view.q || '')}" autocomplete="off"></div>
+    <div id="find-out"></div>
+    <div class="tiles" id="tiles">${subs.map(sub => { const us = unitsOf(s, sub), ids = us.flatMap(c => C.questions(c).map(q => q.gid)), p = prog(s, ids), [ic, col] = sm(sub), cn = ceecN(s, sub);
+      return `<button class="tile" style="--sc:${col}" data-subj="${esc(sub)}"><span class="ic">${ic}</span><b>${esc(sub)}</b><span class="meta">${us.length} 個單元・${ids.length} 題${cn ? `<br>學測歷屆 ${cn} 題` : ''}</span>
+        <span class="meta">${p.f == null ? '還沒開始練' : `熟悉度 ${p.f}・寫過 ${p.done}/${p.n} 題`}</span><span class="mini"><i style="width:${p.f || 0}%;background:${col}"></i></span></button>`; }).join('')}</div>
+    <div class="row" style="margin-top:14px"><button class="btn ghost sm" data-act="blank">＋ 自己建立課程</button></div></section>`;
+}
+after.list = () => {
+  const inp = $('#find'), out = $('#find-out'), tiles = $('#tiles');
+  const run = () => { const q = inp.value.trim().toLowerCase(); view.q = inp.value; if (!q) { out.innerHTML = ''; tiles.hidden = false; return; }
+    const s = S(), hit = s.courses.filter(c => c.kind !== 'ceec' && [c.subj, c.topic, c.data.title, ...(c.data.steps || []).map(x => x.h), ...(c.data.terms || []).map(t => t[0])].join(' ').toLowerCase().includes(q));
+    tiles.hidden = true;
+    out.innerHTML = hit.length ? `<p class="hint">找到 ${hit.length} 個單元：</p><div class="ulist">${hit.map(c => unitCard(s, c)).join('')}</div>` : '<p class="empty">找不到，換個關鍵字試試。</p>'; };
+  inp.oninput = run; if (inp.value) run();
+};
+// 單元卡片：科目頁、搜尋結果共用。每個單元都是同樣三個按鈕：讀重點、本課練習、學測真題
+function unitCard(s, c){
+  const P = C.pages(c), seen = seenOf(c.id), n = C.questions(c).length, cu = s.unitCeec[c.id] || [], pp = prog(s, C.questions(c).map(q => q.gid)), f = pp.done ? s.cfam[c.id] ?? pp.f : null, col = sm(c.subj)[1];
+  return `<div class="unit" style="--sc:${col}"><div class="unit-h"><div><button class="ttl" data-open="${esc(c.id)}">${esc(c.data.title || c.topic)}</button><div class="meta">${esc(c.subj)}・${esc(c.topic || '')}・讀了 ${Math.min(seen.size, P.length)}/${P.length} 頁</div></div>${famChip(f)}</div>
+    <div class="row"><button class="btn sm" data-readc="${esc(c.id)}">📖 讀重點</button><button class="btn ghost sm" data-quizc="${esc(c.id)}" ${n ? '' : 'disabled'}>✏️ 本課練習 ${n} 題</button>${cu.length ? `<button class="btn ghost sm" data-ceecu="${esc(c.id)}">🎯 學測真題 ${cu.length} 題</button>` : ''}</div></div>`;
+}
+function vSubj(){
+  const s = S(), sub = view.subj, us = unitsOf(s, sub), tab = view.tab || 'units', [ic, col] = sm(sub);
+  if (!us.length && !ceecOf(s, sub).length) return vList();
+  const cs = ceecOf(s, sub), cn = ceecN(s, sub);
+  const tabs = [['units', `📖 單元（${us.length}）`], ...(cn ? [['ceec', `🎯 學測歷屆（${cn}）`]] : []), ['web', '🌐 影片與練習網站']];
+  let body = '';
+  if (tab === 'units') body = `${paperSubs(s).includes(sub) ? `<div class="row" style="margin-bottom:10px"><button class="btn" data-paper="${esc(sub)}">📝 ${esc(PAPERS.name || '段考')}模擬考卷（${paperIds(s, sub).length} 題）</button></div>` : ''}<p class="hint">照課本順序排。每個單元都一樣：先「讀重點」，再「本課練習」，學過的單元再挑戰「學測真題」。</p><div class="ulist">${us.map(c => unitCard(s, c)).join('')}</div>`;
+  else if (tab === 'ceec') {
+    const mapped = us.filter(c => (s.unitCeec[c.id] || []).length), grp = s.ceecGrp[sub] || {};
+    const row = (title, ids, attr, note) => { const p = prog(s, ids); return `<div class="unit" style="--sc:${col}"><div class="unit-h"><div><b>${esc(title)}</b><div class="meta">${ids.length} 題・寫過 ${p.done} 題${note ? '・' + esc(note) : ''}</div></div>${famChip(p.f)}</div><div class="row"><button class="btn sm" ${attr}>🎯 寫這 ${Math.min(ids.length, 20)} 題</button></div></div>`; };
+    body = `<p class="hint">大考中心公布的 111～115 學年度學測原題，已經分到對應的單元。學過的單元先寫；還沒教到的範圍放在下面，依主題分組。</p>
+      ${mapped.length ? `<h3>已經分到高一單元（${mapped.reduce((n, c) => n + s.unitCeec[c.id].length, 0)} 題）</h3><div class="ulist">${mapped.map(c => row(c.data.title || c.topic, s.unitCeec[c.id], `data-ceecu="${esc(c.id)}"`)).join('')}</div>` : ''}
+      ${Object.keys(grp).length ? `<h3>還沒教到的範圍（依主題）</h3><div class="ulist">${Object.entries(grp).map(([g, ids]) => row(g, ids, `data-ceecg="${esc(sub + '|' + g)}"`, sub === '國文' ? '' : '高二以後才會教，可以先挑戰')).join('')}</div>` : ''}
+      <h3>整份學測題庫</h3><div class="row">${cs.map(c => `<button class="btn ghost" data-open="${esc(c.id)}">看說明：${esc(c.data.title)}</button>`).join('')}</div>`;
+  } else {
+    const banks = (EXTRA.banks || {})[sub] || [], a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+    body = `<p class="hint">這些要連網路。App 裡的題目不用連網路。</p>
+      ${banks.length ? `<h3>${esc(sub)}的練習網站</h3><ul class="res">${banks.map(b => `<li>${a(b.url, b.t)}${b.note ? `<small>${esc(b.note)}</small>` : ''}</li>`).join('')}</ul>` : ''}
+      <h3>各單元的推薦影片和網站</h3>${us.map(c => { const x = (EXTRA.courses || {})[c.id] || {}, v = x.videos || [], b = x.banks || []; if (!v.length && !b.length) return '';
+        return `<details class="more"><summary>${esc(c.data.title || c.topic)}（影片 ${v.length}・網站 ${b.length}）</summary><ul class="res" style="margin-top:8px">${v.map(y => `<li>▶ ${a('https://www.youtube.com/watch?v=' + y.id, y.t)}<small>${esc([y.ch, y.len].filter(Boolean).join('・'))}${y.why ? '｜' + esc(y.why) : ''}</small></li>`).join('')}${b.map(y => `<li>🌐 ${a(y.url, y.t)}${y.note ? `<small>${esc(y.note)}</small>` : ''}</li>`).join('')}</ul></details>`; }).join('')}`;
+  }
+  return `<section class="sheet">${crumb([['科目', 'data-go="list"'], [sub]])}<h2>${ic} ${esc(sub)}</h2>
+    <div class="tabs" role="tablist">${tabs.map(([k, t]) => `<button role="tab" aria-selected="${k === tab}" data-tab="${k}">${t}</button>`).join('')}</div>${body}</section>`;
+}
+function vCourse(){
+  const s = S(), c = s.cmap[view.id]; if (!c) return vList();
+  const P = C.pages(c), qs = C.questions(c), n = qs.length, mine = (D.courses || []).some(x => x.id === c.id), fromContent = (CONTENT.courses || []).some(x => x.id === c.id);
+  const seen = seenOf(c.id), cu = s.unitCeec[c.id] || [], p = prog(s, qs.map(q => q.gid)), pc = prog(s, cu), x = (EXTRA.courses || {})[c.id] || {}, vids = x.videos || [], banks = [...(x.banks || []), ...((EXTRA.banks || {})[c.subj] || [])];
+  const a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`, isC = c.kind === 'ceec';
+  const nextPage = P.findIndex((_, i) => !seen.has(i));
+  return `<section class="sheet">${crumb([['科目', 'data-go="list"'], [c.subj, `data-subj="${esc(c.subj)}"`], [c.data.title || c.topic]])}
+    <div class="unit-h"><h2>${esc(c.data.title || c.topic)}<span>${esc(c.topic || '')}</span></h2>${famChip(p.f)}</div>${view.msg ? `<p class="msg ok">${esc(view.msg)}</p>` : ''}${c.data.notice ? `<div class="notice">${esc(c.data.notice)}</div>` : ''}
+    <div class="acts">
+      <button class="act main" data-act="read-c" data-start="${nextPage < 0 ? 0 : nextPage}"><span class="ic">📖</span><b>${isC ? '看說明' : nextPage > 0 ? '接著讀重點' : '讀重點'}</b><small>${P.length} 頁・讀了 ${Math.min(seen.size, P.length)} 頁${nextPage < 0 ? '（讀完了，可以複習）' : ''}</small></button>
+      <button class="act" data-quizc="${esc(c.id)}" ${n ? '' : 'disabled'}><span class="ic">✏️</span><b>${isC ? '寫整份題庫' : '本課練習'}</b><small>${n} 題・寫過 ${p.done} 題${!isC && qs.some(q => /^x\d+$/.test(q.id)) ? '・含學測挑戰題' : ''}</small></button>
+      ${isC ? '' : `<button class="act" data-ceecu="${esc(c.id)}" ${cu.length ? '' : 'disabled'}><span class="ic">🎯</span><b>學測真題</b><small>${cu.length ? `${cu.length} 題大考中心原題・寫過 ${pc.done} 題` : '這個單元沒有對應的學測歷屆題'}</small></button>`}
+    </div>
+    <h3>重點頁面</h3><ul class="plist">${P.map((pg, i) => `<li><button data-page="${i}"><span class="ck">${seen.has(i) ? '✓' : i + 1}</span><span>${esc(pg.h)}</span></button></li>`).join('')}</ul>
+    ${vids.length ? `<h3>推薦影片（要連網路）</h3><ul class="res">${vids.map(v => `<li>▶ ${a('https://www.youtube.com/watch?v=' + v.id, v.t)}<small>${esc([v.ch, v.len].filter(Boolean).join('・'))}${v.why ? '｜' + esc(v.why) : ''}</small></li>`).join('')}</ul>` : ''}
+    ${banks.length ? `<h3>練習網站（選用，要連網路）</h3><ul class="res">${banks.map(b => `<li>🌐 ${a(b.url, b.t)}${b.note ? `<small>${esc(b.note)}</small>` : ''}</li>`).join('')}</ul>` : ''}
+    <details class="more" style="margin-top:16px"><summary>修改這一課</summary><p class="hint" style="margin-top:8px">${fromContent && !mine ? '這是家長準備的課程。你改了以後，會存一份自己的版本在這台電腦。' : '修改只存在這台電腦。'}</p>
+    <div class="row"><button class="btn ghost" data-act="edit">✏️ 編輯</button>${mine && fromContent ? '<button class="btn ghost" data-act="revert">改回家長準備的版本</button>' : ''}${mine && !fromContent ? '<span id="del-w"><button class="btn danger" data-act="del">刪除課程</button></span>' : ''}</div></details></section>`;
+}
+function vEdit(){
+  const c = S().cmap[view.id]; if (!c) return vList();
+  const d = c.data;
+  const stepHTML = s => `<div class="edit-q" data-stepbox><label>小標題<input data-f="h" value="${esc(s.h)}"></label><label>重點（一行一句）<textarea data-f="points" rows="4">${esc((s.points || []).join('\n'))}</textarea></label><div class="row"><button class="btn danger" data-rm>刪除這段</button></div></div>`;
+  const chHTML = (q, i) => `<div class="edit-q" data-ch data-id="${esc(q.id || '')}"><label>選擇題 題目<textarea data-f="q" rows="2">${esc(q.q)}</textarea></label>
+    ${[0, 1, 2, 3].map(k => `<div class="optrow"><input type="radio" name="ok-${esc(q.id || i)}" value="${k}" ${k === 0 ? 'checked' : ''} aria-label="設為正確答案"><input data-f="o${k}" value="${esc((q.options || [])[k] || '')}" placeholder="選項 ${'ABCD'[k]}"></div>`).join('')}
+    <p class="small">圈選的是正確答案。</p><label>解析<textarea data-f="explain" rows="2">${esc(q.explain)}</textarea></label><div class="row"><button class="btn danger" data-rm>刪除這題</button></div></div>`;
+  const fiHTML = q => `<div class="edit-q" data-fi data-id="${esc(q.id || '')}"><label>填充題 題目（空格寫成（　　））<textarea data-f="q" rows="2">${esc(q.q)}</textarea></label><label>答案（好幾種寫法用「、」分開）<input data-f="answers" value="${esc((q.answers || []).join('、'))}"></label><label>解析<textarea data-f="explain" rows="2">${esc(q.explain)}</textarea></label><div class="row"><button class="btn danger" data-rm>刪除這題</button></div></div>`;
+  after._tpl = {stepHTML, chHTML, fiHTML};
+  return `<section class="sheet"><h2>編輯課程</h2><div class="grid"><label class="wide">課程名稱<input id="e-title" value="${esc(d.title)}"></label>
+      <label>科目<select id="e-subj">${C.SUBJ.map(x => `<option ${x === c.subj ? 'selected' : ''}>${x}</option>`).join('')}</select></label><label>版本<input id="e-ver" value="${esc(c.ver || '')}"></label><label>單元<input id="e-topic" value="${esc(c.topic || '')}"></label>
+      <label class="wide">提醒（可不填）<input id="e-notice" value="${esc(d.notice)}"></label></div></section>
+    <section class="sheet"><h2>重點（每段一頁）</h2><div id="e-steps">${(d.steps || []).map(stepHTML).join('')}</div><button class="btn ghost" data-add="step">＋ 加一段</button>
+      <h3>重要名詞（一行一個，「名詞：解釋」）</h3><textarea id="e-terms" rows="4">${esc((d.terms || []).map(t => t[0] + '：' + t[1]).join('\n'))}</textarea>
+      <h3>易錯提醒（一行一句）</h3><textarea id="e-mist" rows="3">${esc((d.mistakes || []).join('\n'))}</textarea><h3>記憶法（一行一句）</h3><textarea id="e-mem" rows="2">${esc((d.memory || []).join('\n'))}</textarea></section>
+    <section class="sheet"><h2>選擇題</h2><div id="e-ch">${(d.choice || []).map(chHTML).join('')}</div><button class="btn ghost" data-add="ch">＋ 加一題</button></section>
+    <section class="sheet"><h2>填充題</h2><div id="e-fi">${(d.fill || []).map(fiHTML).join('')}</div><button class="btn ghost" data-add="fi">＋ 加一題</button></section>
+    <section class="sheet"><div class="row"><button class="btn big" data-act="save-edit">儲存</button><button class="btn ghost" data-act="cancel-edit">不存，回課程</button></div><p class="msg" id="e-msg"></p></section>`;
+}
+function readEdit(c){
+  const val = (el, f) => el.querySelector(`[data-f="${f}"]`).value.trim(), problems = [];
+  const steps = [...document.querySelectorAll('[data-stepbox]')].map(el => ({h: val(el, 'h'), points: lines(val(el, 'points'))})).filter(s => s.h || s.points.length);
+  const terms = lines($('#e-terms').value).map(l => { const i = l.search(/[：:]/); return i < 0 ? [l, ''] : [l.slice(0, i).trim(), l.slice(i + 1).trim()]; });
+  const choice = [...document.querySelectorAll('[data-ch]')].map((el, n) => { const o = [0, 1, 2, 3].map(k => val(el, 'o' + k)), q = val(el, 'q'), k = +((el.querySelector('input[type=radio]:checked') || {}).value || 0);
+    if (!q && o.every(x => !x)) return null; if (!q || o.some(x => !x)) { problems.push(`選擇題第 ${n + 1} 題要有題目和四個選項`); return null; }
+    return {id: el.dataset.id || uid('q'), q, options: [o[k], ...o.filter((_, i) => i !== k)], explain: val(el, 'explain')}; }).filter(Boolean);
+  const fill = [...document.querySelectorAll('[data-fi]')].map((el, n) => { const q = val(el, 'q'), answers = val(el, 'answers').split(/[、,，;；]/).map(x => x.trim()).filter(Boolean);
+    if (!q && !answers.length) return null; if (!q || !answers.length) { problems.push(`填充題第 ${n + 1} 題要有題目和答案`); return null; }
+    return {id: el.dataset.id || uid('q'), q, answers, explain: val(el, 'explain')}; }).filter(Boolean);
+  return {problems, c: {...c, subj: $('#e-subj').value, ver: $('#e-ver').value.trim(), topic: $('#e-topic').value.trim() || c.topic, data: {title: $('#e-title').value.trim(), notice: $('#e-notice').value.trim(), steps, terms, mistakes: lines($('#e-mist').value), memory: lines($('#e-mem').value), choice, fill}}};
+}
+
+// ---------- 錯題本、成績 ----------
+function vWrong(){
+  const s = S(), ids = Object.keys(s.hist).filter(id => s.st(id) === 'w' || s.st(id) === 's'), by = {};
+  ids.forEach(id => (by[s.Q[id].subj] = by[s.Q[id].subj] || []).push(id));
+  return `<section class="sheet"><h2>錯題本<span>${ids.length} 題</span></h2><p class="hint">錯過、還沒練穩的題目（最近兩次都對才算穩）。</p>
+    ${ids.length ? '<div class="row"><button class="btn" data-act="wrong-all">重練（最多 20 題）</button></div>' : '<p class="empty">目前沒有錯題。</p>'}</section>
+    ${Object.keys(by).map(sub => `<section class="sheet"><div class="row" style="justify-content:space-between"><h2>${esc(sub)}<span>${by[sub].length} 題</span></h2><button class="btn ghost" data-wsub="${esc(sub)}">只練${esc(sub)}</button></div>
+      ${by[sub].map(id => { const q = s.Q[id]; let last = null; for (const a of D.log) for (const x of (a.answers || [])) if (x.id === id && !x.ok) last = C.wrongText(q, x) ?? last; return fixCard(s, id, last, s.st(id) === 'w' ? '目前：錯' : '目前：不穩（再對一次就穩了）'); }).join('')}</section>`).join('')}`;
+}
+function vRecords(){
+  const a = D.log.slice().reverse(), days = Object.keys(D.study).sort().slice(-14).reverse();
+  return `<section class="sheet"><h2>每天學習時間<span>最近 14 天</span></h2>${days.length ? `<div class="tbl"><table><tbody>${days.map(d => `<tr><th>${C.md(d)}</th><td class="num">${Math.round(D.study[d] / 60)} 分鐘</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">還沒有紀錄。</p>'}</section>
+    <section class="sheet"><h2>測驗成績<span>${a.length} 次</span></h2>${a.length ? `<div class="tbl"><table><thead><tr><th>時間</th><th>內容</th><th class="num">分數</th><th class="num">答對</th></tr></thead><tbody>${a.slice(0, 200).map(x => `<tr><td>${fmt(x.at)}</td><td>${esc(x.title)}</td><td class="num"><span class="chip ${lv(x.pct)}">${x.pct}</span></td><td class="num">${x.ok}/${x.total}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">還沒有成績。</p>'}</section>`;
+}
+
+// ---------- 設定 ----------
+function vSettings(){
+  const s = S(), ex = D.exam || {}, by = {};
+  s.courses.forEach(c => (by[c.subj] = by[c.subj] || []).push(c));
+  const all = !(ex.range || []).length;
+  return `<section class="sheet"><h2>段考設定</h2><p class="hint">填好段考日期和範圍，系統會算出完成日（段考前 3 天），每天自動排好要讀的課和要寫的題數。</p>
+    <div class="grid"><label>段考名稱<input id="s-name" value="${esc(ex.name || '')}" placeholder="例：第二次段考"></label><label>段考第一天<input id="s-date" type="date" value="${esc(ex.date || '')}"></label></div>
+    <h3>段考範圍${all ? '（目前沒有勾＝全部課程都算）' : ''}</h3>
+    ${Object.keys(by).map(sub => `<div class="subj-h">${esc(sub)}</div><div class="rangebox">${by[sub].map(c => `<label><input type="checkbox" data-range="${esc(c.id)}" ${(ex.range || []).includes(c.id) ? 'checked' : ''}>${esc(c.data.title || c.topic)}</label>`).join('')}</div>`).join('') || '<p class="empty">還沒有課程。</p>'}
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="save-exam">儲存段考設定</button></div><p class="msg" id="s-msg"></p>
+    <h3>學測真題</h3><label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" data-act="ceec-unit" style="width:20px;height:20px" ${D.ceecUnit !== false ? 'checked' : ''}>段考範圍內的單元，它的學測真題也排進每天的衝刺題</label>
+    <p class="small">每個單元的學測真題在「科目」→ 單元裡隨時可以寫；這個開關只決定要不要算進每天的題量。</p></section>
+    <section class="sheet"><h2>朗讀</h2><div class="grid"><label>語速<select id="s-rate">${[0.8, 0.9, 1, 1.1, 1.2].map(r => `<option value="${r}" ${r === (D.tts.rate || 1) ? 'selected' : ''}>${r === 1 ? '正常' : r < 1 ? '慢一點' : '快一點'}（${r}）</option>`).join('')}</select></label>
+      <label>每題自動朗讀<select id="s-auto"><option value="0">不要</option><option value="1" ${D.tts.auto ? 'selected' : ''}>要</option></select></label></div>${TTS.ok ? '' : '<p class="small">這個瀏覽器沒有朗讀功能。</p>'}</section>
+    <section class="sheet"><h2>備份</h2><p class="hint">紀錄只存在正在使用的這台電腦的瀏覽器裡，換電腦不會跟著走；清除瀏覽器資料也會消失，建議每週匯出一次。<br>換電腦用：在原本的電腦按「匯出備份檔」，把檔案帶到另一台電腦，再按「匯入備份檔」。</p>
+      <div class="row"><button class="btn ghost" data-act="export">匯出備份檔</button><label class="btn ghost" style="flex-direction:row;color:var(--accent)">匯入備份檔<input id="b-file" type="file" accept=".json" hidden></label></div><p class="msg" id="b-msg"></p></section>`;
+}
+after.settings = () => {
+  $('#s-rate').onchange = e => { D.tts.rate = +e.target.value; save(); };
+  $('#s-auto').onchange = e => { D.tts.auto = e.target.value === '1'; save(); };
+  $('#b-file').onchange = async e => { const f = e.target.files[0], m = $('#b-msg'); if (!f) return;
+    try { const d = JSON.parse(await f.text()); if (!d || d.app !== 'hs') throw 0; D = Object.assign(C.blank(), d.data); save(); m.className = 'msg ok'; m.textContent = '已匯入備份。'; }
+    catch (err) { m.className = 'msg bad'; m.textContent = '這個檔案不是高一自學系統的備份檔。'; } };
+};
+
+// ---------- 按鈕 ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-act],[data-open],[data-quizc],[data-readc],[data-page],[data-say],[data-add],[data-rm],[data-wsub],[data-readp],[data-kpq],[data-subj],[data-tab],[data-ceecu],[data-ceecg],[data-paper],[data-ppick],[data-pmine]');
+  if (!t || t.disabled) return;
+  // 段考模擬考卷
+  const leavingPaper = () => view.name === 'paper' && paper && !paper.done && !confirm('考卷還沒交，確定要離開嗎？（寫的答案不會保留）');
+  if (t.dataset.paper) { if (leavingPaper()) return; return startPaper(t.dataset.paper); }
+  if (t.dataset.ppick) { const [n, j] = t.dataset.ppick.split('|').map(Number), it = paper.items[n], q = S().Q[it.id];
+    if (q.multi) it.pick = it.pick.includes(j) ? it.pick.filter(x => x !== j) : [...it.pick, j]; else it.pick = it.pick === j ? null : j;
+    t.parentElement.querySelectorAll('[data-ppick]').forEach(b => { const k = +b.dataset.ppick.split('|')[1]; b.classList.toggle('right', q.multi ? it.pick.includes(k) : it.pick === k); }); return; }
+  if (t.dataset.pmine) { const it = paper.items[+t.dataset.pmine]; it.ok = true; const a = D.log.find(x => x.at === paper.logAt); if (a) { const r = a.answers.find(x => x.id === it.id); if (r) { r.ok = true; delete r.a; } a.ok = paper.items.filter(x => x.ok).length; a.pct = Math.round(a.ok / a.total * 100); } save(); return render(); }
+  if (t.dataset.go && leavingPaper()) return;
+  if (t.dataset.subj) return go('subj', {subj: t.dataset.subj});
+  if (t.dataset.tab) { view.tab = t.dataset.tab; return render(); }
+  // 學測真題：某個單元的（照年份新到舊）、或某科某個主題的；一次最多 20 題，沒寫過和錯的先出
+  const ceecPick = ids => { const s = S(), pr = id => ({w: 0, n: 1, s: 2, m: 3})[s.st(id)]; return C.shuffle(ids).sort((a, b) => pr(a) - pr(b)).slice(0, 20); };
+  if (t.dataset.ceecu) { const s = S(), c = s.cmap[t.dataset.ceecu]; return startQuiz(ceecPick(s.unitCeec[c.id] || []), `學測真題・${c.data.title || c.topic}`, 'ceecunit'); }
+  if (t.dataset.ceecg) { const s = S(), [sub, g] = t.dataset.ceecg.split('|'); return startQuiz(ceecPick(((s.ceecGrp[sub] || {})[g]) || []), `學測真題・${sub}・${g}`, 'ceecgrp'); }
+  // 卡點：讀那一段（含詳細講解）／練那個卡點的題目
+  if (t.dataset.readp) { if (view.name === 'quiz' && !confirm('還沒寫完，確定要離開嗎？')) return; const [cid, i] = t.dataset.readp.split('|'); reading = {cid, i: +i, auto: false}; return go('read'); }
+  if (t.dataset.kpq) { const A = C.analyze(D, CONTENT, EXTRA), o = A.kpMap[t.dataset.kpq]; if (o) startQuiz(A.kpQuiz(o), `卡點補強・${o.h}`, 'kp'); return; }
+  if (t.dataset.act === 'stubborn') { const A = C.analyze(D, CONTENT, EXTRA); return startQuiz(A.stubborn.slice(0, 20), '頑固錯題重練', 'stubborn'); }
+  if (t.dataset.page !== undefined) { e.preventDefault(); reading = {cid: view.id, i: +t.dataset.page, auto: false}; return go('read'); }
+  if (t.dataset.say !== undefined) return speak(t.dataset.say);
+  if (t.dataset.go) { if (view.name === 'quiz' && !confirm('還沒寫完，確定要離開嗎？')) return; quiz = view.name === 'quiz' ? null : quiz; return go(t.dataset.go); }
+  if (t.dataset.open) return go('course', {id: t.dataset.open});
+  if (t.dataset.readc) { reading = {cid: t.dataset.readc, i: 0, auto: false}; return go('read'); }
+  if (t.dataset.quizc) { const c = S().cmap[t.dataset.quizc]; return startQuiz(C.questions(c).map(q => q.gid), `${c.data.title || c.topic}`, 'course'); }
+  if (t.dataset.wsub) { const s = S(); return startQuiz(Object.keys(s.hist).filter(id => (s.st(id) === 'w' || s.st(id) === 's') && s.Q[id].subj === t.dataset.wsub).slice(0, 20), `錯題重練・${t.dataset.wsub}`, 'wrongbook'); }
+  if (t.dataset.add) { const tp = after._tpl, box = {step: '#e-steps', ch: '#e-ch', fi: '#e-fi'}[t.dataset.add];
+    $(box).insertAdjacentHTML('beforeend', t.dataset.add === 'step' ? tp.stepHTML({h: '', points: []}) : t.dataset.add === 'ch' ? tp.chHTML({id: uid('q'), q: '', options: [], explain: ''}) : tp.fiHTML({id: uid('q'), q: '', answers: [], explain: ''})); return; }
+  if (t.dataset.rm !== undefined) { t.closest('.edit-q').remove(); return; }
+  const s = S(), c = view.id && s.cmap[view.id];
+  switch (t.dataset.act) {
+    case 'next-page': reading.i++; return go('read');
+    case 'prev': reading.i--; return go('read');
+    case 'read-next': { const s2 = S(); if (reading.auto && s2.readToday < s2.readGoal && s2.readNext && !(s2.readNext.cid === reading.cid)) return startRead(); return go('today'); }
+    case 'read-c': reading = {cid: c.id, i: +(t.dataset.start || 0), auto: false}; return go('read');
+    case 'paper-submit': return submitPaper();
+    case 'paper-quit': if (confirm('考卷還沒交，確定要離開嗎？（寫的答案不會保留）')) { paper = null; go('today'); } return;
+    case 'paper-again': return startPaper(paper.subj);
+    case 'back': { const b = quiz && quiz.back; quiz = null; return b ? go(b.name, b) : go('today'); }
+    case 'ceec-unit': D.ceecUnit = t.checked; save(); return;
+    case 'quit': { quiz.items = quiz.items.filter(x => x.ok !== null); if (!quiz.items.length) { quiz = null; return go('today'); } return finishQuiz(); }
+    case 'wrong-all': return startQuiz(C.shuffle(Object.keys(s.hist).filter(id => s.st(id) === 'w' || s.st(id) === 's')).slice(0, 20), '錯題重練', 'wrongbook');
+    case 'blank': { const nc = {id: uid('my'), subj: '數學', grade: '高一', ver: '', topic: '新的單元', data: {title: '', notice: '', steps: [{h: '', points: []}], terms: [], mistakes: [], memory: [], choice: [], fill: []}};
+      D.courses.push(nc); save(); return go('edit', {id: nc.id}); }
+    case 'edit': return go('edit', {id: c.id});
+    case 'cancel-edit': return go('course', {id: c.id});
+    case 'save-edit': { const r = readEdit(c), m = $('#e-msg'); if (r.problems.length) { m.className = 'msg bad'; m.textContent = r.problems.join('；') + '。'; return; }
+      const i = D.courses.findIndex(x => x.id === c.id); if (i >= 0) D.courses[i] = r.c; else D.courses.push(r.c); save(); return go('course', {id: c.id, msg: '已儲存。'}); }
+    case 'revert': D.courses = D.courses.filter(x => x.id !== c.id); save(); return go('course', {id: c.id, msg: '已改回家長準備的版本。'});
+    case 'del': $('#del-w').innerHTML = '<span class="row"><span>確定刪除？</span><button class="btn danger" data-act="del-yes">刪除</button><button class="btn ghost" data-act="del-no">不要</button></span>'; return;
+    case 'del-no': return render();
+    case 'del-yes': D.courses = D.courses.filter(x => x.id !== c.id); D.exam.range = (D.exam.range || []).filter(x => x !== c.id); save(); return go('list');
+    case 'save-exam': { const date = $('#s-date').value, m = $('#s-msg');
+      D.exam = {name: $('#s-name').value.trim(), date, range: [...document.querySelectorAll('[data-range]:checked')].map(x => x.dataset.range)}; save();
+      m.className = 'msg ok'; m.textContent = date ? `已儲存。完成日是 ${C.md(C.addDays(date, -3))}，今天起每天的題量會自動算好。` : '已儲存。（還沒填段考日期）'; return; }
+    case 'export': { const d = new Date(), name = `高一自學系統備份_${C.dayOf(d).replace(/-/g, '')}.json`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({app: 'hs', at: d.toISOString(), data: D})], {type: 'application/json'})); a.download = name; a.click();
+      $('#b-msg').className = 'msg ok'; $('#b-msg').textContent = `已下載 ${name}（在「下載」資料夾）。`; return; }
+  }
+});
+render();
+</script>
+</body>
+</html>
